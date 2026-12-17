@@ -1,0 +1,73 @@
+{
+  "name": "remotion-live-studio",
+  "version": "0.4.0",
+  "description": "Remotion Live Studio \u2014 upload your own audio, preview and render videos",
+  "type": "module",
+  "bin": {
+    "rmcp": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck:template": "tsc -p template/tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "node dist/test.js",
+    "cli": "node dist/cli.js",
+    "http": "node dist/http.js",
+    "electron": "electron .",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:linux": "npm run build && electron-builder --linux AppImage",
+    "dist:mac": "npm run build && electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/space-grotesk": "^5.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.550",
+    "sharp": "^0.33.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.6.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.miraz.remotionlivestudio",
+    "productName": "Remotion Live Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "template/**/*",
+      "tools/**/*",
+      "package.json",
+      "launcher.mjs",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

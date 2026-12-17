@@ -1,0 +1,6 @@
+wide dark-tech 30 nosfx
+hook Test *Demo* Video|3
+title Remotion *Video Studio*|MCP Server Test|4
+list Features|Fast *rendering*;Clean motion graphics;Easy brief format|5
+stat 100%|Working via MCP|4
+cta Demo *Complete*|Test successful|3

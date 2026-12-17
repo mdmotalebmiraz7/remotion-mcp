@@ -1,0 +1,12 @@
+﻿node_modules/
+.token
+.env
+.env.*
+!.env.example
+dist/
+build/
+release/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
